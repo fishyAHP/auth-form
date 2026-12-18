@@ -1,0 +1,309 @@
+/* Общие настройки */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка сайта */
+
+.header {
+    background: white;
+    padding: 20px 40px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Основное содержимое */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Карточка авторизации */
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    animation: appear 0.5s ease;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* Кнопки социальных сетей */
+
+.social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.social-button {
+    background: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.social-button:hover {
+    background: #f1f5f9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.separator {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Поля ввода */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Сохранение сессии */
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* Кнопка входа */
+
+.login-button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.login-button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Сообщения и ошибки */
+
+.error {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+input[aria-invalid="true"] {
+    border-color: #dc2626;
+    animation: shake 0.3s ease;
+}
+
+#message {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#message.success {
+    color: #15803d;
+}
+
+#message.failure {
+    color: #b91c1c;
+}
+
+/* Подвал сайта */
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Анимации */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Адаптивная вёрстка */
+
+@media (max-width: 480px) {
+    .header {
+        padding: 16px 20px;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+}
+
+/* Доступность анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Новогодняя пасхалка */
+
+.logo {
+    cursor: pointer;
+    user-select: none;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: #93c5fd;
+    pointer-events: none;
+    z-index: 1000;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake {
+        display: none;
+    }
+}
+
+.logo {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
